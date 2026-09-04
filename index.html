@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0d2238">
+  <title>Remote Lounge Samples Register</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark">Q</div>
+        <div>
+          <div class="brand-kicker">T3/T4 REMOTE LOUNGE</div>
+          <div class="brand-title">Samples Register</div>
+        </div>
+      </div>
+
+      <nav class="nav" aria-label="Main navigation">
+        <button class="nav-item active" data-view="all"><span>▦</span><b>All Samples</b><em id="navAll">0</em></button>
+        <button class="nav-item" data-view="outstanding"><span>◷</span><b>Outstanding</b><em id="navOutstanding">0</em></button>
+        <button class="nav-item" data-view="submitted"><span>↗</span><b>Submitted</b><em id="navSubmitted">0</em></button>
+        <button class="nav-item" data-view="approved"><span>✓</span><b>Approved</b><em id="navApproved">0</em></button>
+        <button class="nav-item" data-view="photos"><span>▧</span><b>With Photos</b><em id="navPhotos">0</em></button>
+      </nav>
+
+      <div class="sidebar-foot">
+        <div class="sync-card">
+          <div class="sync-dot"></div>
+          <div>
+            <strong>GitHub-only mode</strong>
+            <small>Edits & photos save to this browser.</small>
+          </div>
+        </div>
+        <button class="text-button" id="resetLocal">Reset local changes</button>
+      </div>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <button class="mobile-menu" id="menuBtn" aria-label="Toggle menu">☰</button>
+        <div>
+          <div class="page-kicker">Q DESIGN & CONSTRUCT</div>
+          <h1 id="pageTitle">All Samples</h1>
+        </div>
+        <div class="header-actions">
+          <button class="btn btn-ghost" id="exportBtn">Export CSV</button>
+          <button class="btn btn-primary" id="helpBtn">How it works</button>
+        </div>
+      </header>
+
+      <main class="content">
+        <section class="hero">
+          <div class="hero-copy">
+            <span class="pill pill-blue">Specification-backed register</span>
+            <h2>Track every physical sample from request to approval.</h2>
+            <p>Search, filter, open a sample, record its status and attach site photos. Every requirement links back to the project specification clause and page.</p>
+          </div>
+          <div class="hero-stats" id="heroStats"></div>
+        </section>
+
+        <section class="toolbar panel">
+          <div class="search-wrap">
+            <span>⌕</span>
+            <input id="search" type="search" placeholder="Search sample, package, specification, clause…">
+          </div>
+          <select id="discipline"><option value="">All disciplines</option></select>
+          <select id="package"><option value="">All packages</option></select>
+          <select id="status"><option value="">All statuses</option></select>
+          <select id="priority"><option value="">All priorities</option></select>
+          <button class="icon-filter" id="clearFilters" title="Clear filters">↺</button>
+        </section>
+
+        <section class="panel register-panel">
+          <div class="section-head">
+            <div>
+              <h3 id="resultHeading">Samples</h3>
+              <p id="resultSubheading">Loading register…</p>
+            </div>
+            <div class="view-toggle">
+              <button id="tableViewBtn" class="active">Table</button>
+              <button id="cardViewBtn">Cards</button>
+            </div>
+          </div>
+
+          <div class="table-wrap" id="tableWrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Sample requirement</th>
+                  <th>Package</th>
+                  <th>Priority</th>
+                  <th>Status</th>
+                  <th>Subcontractor</th>
+                  <th>Photos</th>
+                </tr>
+              </thead>
+              <tbody id="tableBody"></tbody>
+            </table>
+          </div>
+          <div class="card-grid hidden" id="cardGrid"></div>
+
+          <div class="empty-state hidden" id="emptyState">
+            <div class="empty-icon">⌕</div>
+            <h3>No samples match these filters</h3>
+            <p>Clear the filters or try a different search.</p>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="drawer" id="sampleDrawer" aria-hidden="true">
+    <div class="drawer-head">
+      <div>
+        <div class="drawer-id" id="drawerId"></div>
+        <h2 id="drawerTitle"></h2>
+        <div class="drawer-meta" id="drawerMeta"></div>
+      </div>
+      <button class="close-btn" id="closeDrawer" aria-label="Close">×</button>
+    </div>
+
+    <div class="drawer-body">
+      <section class="detail-section">
+        <div class="section-label">Requirement</div>
+        <div class="requirement-box" id="drawerRequirement"></div>
+      </section>
+
+      <section class="detail-grid">
+        <label>
+          <span>Status</span>
+          <select id="editStatus"></select>
+        </label>
+        <label>
+          <span>Responsible subcontractor</span>
+          <input id="editSubcontractor" placeholder="e.g. DCS, Monk, TRACS">
+        </label>
+        <label>
+          <span>Target submission</span>
+          <input id="editTarget" type="date">
+        </label>
+        <label>
+          <span>Actual submission</span>
+          <input id="editActual" type="date">
+        </label>
+        <label>
+          <span>Aconex / transmittal ref</span>
+          <input id="editAconex" placeholder="Reference">
+        </label>
+        <label>
+          <span>Approved date</span>
+          <input id="editApproved" type="date">
+        </label>
+      </section>
+
+      <section class="detail-section">
+        <div class="section-row">
+          <div class="section-label">Photos</div>
+          <label class="upload-btn">
+            <input id="photoInput" type="file" accept="image/*" capture="environment" multiple>
+            + Add photo
+          </label>
+        </div>
+        <div class="photo-grid" id="photoGrid"></div>
+        <p class="microcopy">Photos are stored locally in this browser in GitHub-only mode. They are not uploaded to the repository or shared to another device.</p>
+      </section>
+
+      <section class="detail-section">
+        <div class="section-label">Specification source</div>
+        <div class="source-card">
+          <strong id="sourceDocument"></strong>
+          <div id="sourceClause"></div>
+          <blockquote id="sourceRequirement"></blockquote>
+          <div class="source-ref" id="sourceRef"></div>
+        </div>
+      </section>
+
+      <section class="detail-section" id="coordinationSection">
+        <div class="section-label">Coordination note</div>
+        <div class="note-card" id="coordinationNote"></div>
+      </section>
+
+      <section class="detail-section">
+        <div class="section-label">Comments</div>
+        <textarea id="editComments" rows="5" placeholder="Add internal notes, reviewer comments, approval conditions…"></textarea>
+      </section>
+    </div>
+
+    <div class="drawer-foot">
+      <span id="saveMessage"></span>
+      <button class="btn btn-primary" id="saveSample">Save changes</button>
+    </div>
+  </aside>
+
+  <dialog id="helpDialog">
+    <div class="modal-head">
+      <div><div class="page-kicker">GITHUB-ONLY VERSION</div><h2>How this version works</h2></div>
+      <button class="close-btn" id="closeHelp">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="help-grid">
+        <div><b>1</b><strong>Browse the register</strong><p>Use the sidebar, search and filters to move between outstanding, submitted and approved samples.</p></div>
+        <div><b>2</b><strong>Open a sample</strong><p>Click any row or card to see the full requirement and exact specification reference.</p></div>
+        <div><b>3</b><strong>Update it</strong><p>Status, subcontractor, dates, Aconex reference and comments save locally in your browser.</p></div>
+        <div><b>4</b><strong>Attach photos</strong><p>Use Add photo from desktop or phone. Photos are stored in browser storage on that device.</p></div>
+      </div>
+      <div class="warning-box"><strong>Important:</strong> GitHub Pages is static hosting. A GitHub-only site cannot securely write edits or photo files back into your repository from the browser. This version gives you a fully working local tracker without another service. If you later need shared live updates across multiple users/devices, the same interface can be connected to a database/storage backend.</div>
+    </div>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
