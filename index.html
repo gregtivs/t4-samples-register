@@ -24,7 +24,7 @@
         <button class="nav-item" data-view="outstanding"><span>◷</span><b>Outstanding</b><em id="navOutstanding">0</em></button>
         <button class="nav-item" data-view="submitted"><span>↗</span><b>Submitted</b><em id="navSubmitted">0</em></button>
         <button class="nav-item" data-view="approved"><span>✓</span><b>Approved</b><em id="navApproved">0</em></button>
-        <button class="nav-item" data-view="photos"><span>▧</span><b>With Photos</b><em id="navPhotos">0</em></button>
+        <button class="nav-item" data-view="photos"><span>▧</span><b>With Attachments</b><em id="navPhotos">0</em></button>
       </nav>
 
       <div class="sidebar-foot">
@@ -32,7 +32,7 @@
           <div class="sync-dot"></div>
           <div>
             <strong>GitHub-only mode</strong>
-            <small>Edits & photos save to this browser.</small>
+            <small>Edits & attachments save to this browser.</small>
           </div>
         </div>
         <button class="text-button" id="resetLocal">Reset local changes</button>
@@ -57,7 +57,7 @@
           <div class="hero-copy">
             <span class="pill pill-blue">Specification-backed register</span>
             <h2>Track every physical sample from request to approval.</h2>
-            <p>Search, filter, open a sample, record its status and attach site photos. Every requirement links back to the project specification clause and page.</p>
+            <p>Search, filter, open a sample, record its status and attach site photos and PDFs. Every requirement links back to the project specification clause and page.</p>
           </div>
           <div class="hero-stats" id="heroStats"></div>
         </section>
@@ -96,7 +96,7 @@
                   <th>Priority</th>
                   <th>Status</th>
                   <th>Subcontractor</th>
-                  <th>Photos</th>
+                  <th>Attachments</th>
                 </tr>
               </thead>
               <tbody id="tableBody"></tbody>
@@ -160,14 +160,14 @@
 
       <section class="detail-section">
         <div class="section-row">
-          <div class="section-label">Photos</div>
+          <div class="section-label">Attachments</div>
           <label class="upload-btn">
-            <input id="photoInput" type="file" accept="image/*" capture="environment" multiple>
-            + Add photo
+            <input id="photoInput" type="file" accept="image/*,application/pdf,.pdf" multiple>
+            + Add photos or PDFs
           </label>
         </div>
         <div class="photo-grid" id="photoGrid"></div>
-        <p class="microcopy">Photos are stored locally in this browser in GitHub-only mode. They are not uploaded to the repository or shared to another device.</p>
+        <p class="microcopy">Attachments are stored locally in this browser in GitHub-only mode. They are not uploaded to the repository or shared to another device.</p>
       </section>
 
       <section class="detail-section">
@@ -207,9 +207,9 @@
         <div><b>1</b><strong>Browse the register</strong><p>Use the sidebar, search and filters to move between outstanding, submitted and approved samples.</p></div>
         <div><b>2</b><strong>Open a sample</strong><p>Click any row or card to see the full requirement and exact specification reference.</p></div>
         <div><b>3</b><strong>Update it</strong><p>Status, subcontractor, dates, Aconex reference and comments save locally in your browser.</p></div>
-        <div><b>4</b><strong>Attach photos</strong><p>Use Add photo from desktop or phone. Photos are stored in browser storage on that device.</p></div>
+        <div><b>4</b><strong>Attach photos or PDFs</strong><p>Use Add photos or PDFs from desktop or phone. Attachments are stored in browser storage on that device.</p></div>
       </div>
-      <div class="warning-box"><strong>Important:</strong> GitHub Pages is static hosting. A GitHub-only site cannot securely write edits or photo files back into your repository from the browser. This version gives you a fully working local tracker without another service. If you later need shared live updates across multiple users/devices, the same interface can be connected to a database/storage backend.</div>
+      <div class="warning-box"><strong>Important:</strong> GitHub Pages is static hosting. A GitHub-only site cannot securely write edits or attachments back into your repository from the browser. This version gives you a fully working local tracker without another service. If you later need shared live updates across multiple users/devices, the same interface can be connected to a database/storage backend.</div>
     </div>
   </dialog>
 
